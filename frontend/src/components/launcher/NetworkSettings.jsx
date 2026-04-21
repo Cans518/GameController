@@ -1,8 +1,12 @@
+import { useI18n } from "../../i18n.jsx";
+
 const NetworkSettings = ({ interfaces, network, setNetwork }) => {
+  const { t } = useI18n();
+
   return (
     <div className="flex flex-col items-center gap-2">
       <div className="flex flex-row items-center gap-2">
-        <label htmlFor="interface">Interface</label>
+        <label htmlFor="interface">{t("launcher.interface")}</label>
         <select
           id="interface"
           value={network.interface}
@@ -16,9 +20,9 @@ const NetworkSettings = ({ interfaces, network, setNetwork }) => {
         </select>
       </div>
       <details>
-        <summary>Casting (advanced option)</summary>
+        <summary>{t("launcher.casting")}</summary>
         <div className="flex flex-row items-center gap-2">
-          <label htmlFor="broadcast">Broadcast</label>
+          <label htmlFor="broadcast">{t("launcher.broadcast")}</label>
           <input
             type="checkbox"
             checked={network.broadcast}
@@ -27,7 +31,7 @@ const NetworkSettings = ({ interfaces, network, setNetwork }) => {
           />
         </div>
         <div className="flex flex-row items-center gap-2">
-          <label htmlFor="multicast">Multicast</label>
+          <label htmlFor="multicast">{t("launcher.multicast")}</label>
           <input
             type="checkbox"
             checked={network.multicast}

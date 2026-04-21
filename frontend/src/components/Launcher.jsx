@@ -3,9 +3,12 @@ import CompetitionSettings from "./launcher/CompetitionSettings";
 import GameSettings from "./launcher/GameSettings";
 import NetworkSettings from "./launcher/NetworkSettings";
 import WindowSettings from "./launcher/WindowSettings";
+import LanguageSwitcher from "./LanguageSwitcher";
 import { getLaunchData, launch } from "../api";
+import { useI18n } from "../i18n.jsx";
 
 const Launcher = ({ setLaunched }) => {
+  const { t } = useI18n();
   const [competitions, setCompetitions] = useState(null);
   const [launchSettings, setLaunchSettings] = useState(null);
   const [networkInterfaces, setNetworkInterfaces] = useState(null);
@@ -67,6 +70,9 @@ const Launcher = ({ setLaunched }) => {
     );
     return (
       <div className="flex flex-col items-center p-4 gap-2">
+        <div className="w-full flex justify-end">
+          <LanguageSwitcher />
+        </div>
         <CompetitionSettings
           competitions={competitions}
           competition={launchSettings.competition}
@@ -91,7 +97,7 @@ const Launcher = ({ setLaunched }) => {
           disabled={!launchSettingsAreLegal}
           onClick={() => launch(launchSettings).then(() => setLaunched(true))}
         >
-          Start
+          {t("launcher.start")}
         </button>
       </div>
     );

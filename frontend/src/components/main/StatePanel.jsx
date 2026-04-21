@@ -1,7 +1,9 @@
 import ActionButton from "./ActionButton";
 import * as actions from "../../actions.js";
+import { useI18n } from "../../i18n.jsx";
 
 const StatePanel = ({ game, params, legalGameActions }) => {
+  const { t } = useI18n();
   const inHalfTimeBreak =
     ((game.phase === "firstHalf" || game.phase === "firstExtraHalf") &&
       game.state === "finished") ||
@@ -13,7 +15,7 @@ const StatePanel = ({ game, params, legalGameActions }) => {
       <ActionButton
         action={{ type: "stopPlay", args: { resume: game.stopped } }}
         active={game.stopped}
-        label={game.stopped ? "Resume Play" : "Stop Play"}
+        label={game.stopped ? t("state.resumePlay") : t("state.stopPlay")}
         legal={legalGameActions[game.stopped ? actions.RESUME_PLAY : actions.STOP_PLAY]}
       />
     </div>
@@ -31,11 +33,11 @@ const StatePanel = ({ game, params, legalGameActions }) => {
       ((game.phase === "firstHalf" || game.phase === "firstExtraHalf") &&
         game.state === "finished")) ? (
       <div className={inHalfTimeBreak ? "col-span-3" : "col-span-4"}>
-        <ActionButton
-          action={{ type: "startSetPlay", args: { side: game.kickingSide, setPlay: "kickOff" } }}
-          label="Ready"
-          legal={legalGameActions[readySideMap[game.kickingSide]]}
-        />
+          <ActionButton
+            action={{ type: "startSetPlay", args: { side: game.kickingSide, setPlay: "kickOff" } }}
+            label={t("state.ready")}
+            legal={legalGameActions[readySideMap[game.kickingSide]]}
+          />
       </div>
     ) : (
       <></>
@@ -45,7 +47,7 @@ const StatePanel = ({ game, params, legalGameActions }) => {
     game.phase != "penaltyShootout" && game.state === "playing" ? (
       <ActionButton
         action={{ type: "globalGameStuck", args: null }}
-        label="Global GS"
+        label={t("state.globalGameStuck")}
         legal={legalGameActions[actions.GLOBAL_GAME_STUCK]}
       />
     ) : (
@@ -60,7 +62,7 @@ const StatePanel = ({ game, params, legalGameActions }) => {
             ? { type: "waitForPenaltyShot", args: null }
             : { type: "waitForSetPlay", args: null }
         }
-        label="Set"
+        label={t("state.set")}
         legal={
           legalGameActions[
             game.phase === "penaltyShootout"
@@ -85,7 +87,7 @@ const StatePanel = ({ game, params, legalGameActions }) => {
               ? { type: "freePenaltyShot", args: null }
               : { type: "freeSetPlay", args: null }
           }
-          label={"Playing"}
+          label={t("state.playing")}
           legal={
             legalGameActions[
               game.phase === "penaltyShootout" ? actions.FREE_PENALTY_SHOT : actions.FREE_SET_PLAY
@@ -102,7 +104,7 @@ const StatePanel = ({ game, params, legalGameActions }) => {
     (game.state === "ready" || game.state === "set" || game.state === "playing") ? (
       <ActionButton
         action={{ type: "finishSetPlay", args: null }}
-        label={"Ball Free"}
+        label={t("state.ballFree")}
         legal={legalGameActions[actions.FINISH_SET_PLAY]}
       />
     ) : (
@@ -120,7 +122,7 @@ const StatePanel = ({ game, params, legalGameActions }) => {
             ? { type: "finishPenaltyShot", args: null }
             : { type: "finishHalf", args: null }
         }
-        label="Finish"
+        label={t("state.finish")}
         legal={
           legalGameActions[
             game.phase === "penaltyShootout" ? actions.FINISH_PENALTY_SHOT : actions.FINISH_HALF
@@ -139,7 +141,7 @@ const StatePanel = ({ game, params, legalGameActions }) => {
   let secondHalfButton = inHalfTimeBreak ? (
     <ActionButton
       action={{ type: "switchHalf", args: null }}
-      label="Second Half"
+      label={t("state.secondHalf")}
       legal={legalGameActions[actions.SWITCH_HALF]}
     />
   ) : (
@@ -153,14 +155,14 @@ const StatePanel = ({ game, params, legalGameActions }) => {
         <div className="col-span-2">
           <ActionButton
             action={{ type: "startPenaltyShootout", args: { sides: "homeDefendsRightGoal" } }}
-            label="Penalty Shots (Left Goal)"
+            label={t("state.penaltyShotsLeftGoal")}
             legal={legalGameActions[actions.START_PENALTY_SHOOTOUT_RIGHT]}
           />
         </div>
         <div className="col-span-2">
           <ActionButton
             action={{ type: "startPenaltyShootout", args: { sides: "homeDefendsLeftGoal" } }}
-            label="Penalty Shots (Right Goal)"
+            label={t("state.penaltyShotsRightGoal")}
             legal={legalGameActions[actions.START_PENALTY_SHOOTOUT_LEFT]}
           />
         </div>
@@ -174,7 +176,7 @@ const StatePanel = ({ game, params, legalGameActions }) => {
       <div className="col-span-4">
         <ActionButton
           action={{ type: "startExtraTime", args: null }}
-          label="Extra Time"
+          label={t("state.extraTime")}
           legal={legalGameActions[actions.START_EXTRA_TIME]}
         />
       </div>
@@ -185,7 +187,7 @@ const StatePanel = ({ game, params, legalGameActions }) => {
   let refereeTimeoutButton = (
     <ActionButton
       action={{ type: "timeout", args: { side: null } }}
-      label="Referee Timeout"
+      label={t("state.refereeTimeout")}
       legal={legalGameActions[actions.REFEREE_TIMEOUT]}
     />
   );

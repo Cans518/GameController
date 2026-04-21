@@ -1,77 +1,82 @@
 import ActionButton from "./ActionButton";
 import * as actions from "../../actions.js";
+import { translatePenaltyCall, useI18n } from "../../i18n.jsx";
 
-const getActionName = (action) => {
+const getActionName = (action, t) => {
   switch (action.type) {
     case "addExtraTime":
-      return "Add Extra Time";
+      return t("undo.addExtraTime");
     case "finishHalf":
     case "finishPenaltyShot":
-      return "Finish";
+      return t("undo.finish");
     case "finishSetPlay":
-      return "Set Play Complete";
+      return t("undo.setPlayComplete");
     case "freePenaltyShot":
     case "freeSetPlay":
-      return "Playing";
+      return t("undo.playing");
     case "globalGameStuck":
-      return "Global Game Stuck";
+      return t("undo.globalGameStuck");
     case "goal":
-      return "Goal";
+      return t("undo.goal");
     case "penalize": {
       const penalty = actions.PENALTIES.find((penalty) => penalty[1] === action.args.call);
       if (penalty) {
-        return penalty[0];
+        return translatePenaltyCall(t, penalty[1]);
       }
-      return "Penalize";
+      return t("undo.penalize");
     }
     case "selectPenaltyShotPlayer":
-      return "Select";
+      return t("undo.select");
     case "startExtraTime":
-      return "Extra Time";
+      return t("undo.extraTime");
     case "startPenaltyShootout":
-      return "Penalty Shoot-out";
+      return t("undo.penaltyShootout");
     case "startSetPlay":
       switch (action.args.setPlay) {
         case "kickOff":
-          return "Ready";
+          return t("undo.ready");
         case "directFreeKick":
-          return "Direct Free Kick";
+          return t("team.directFreeKick");
         case "indirectFreeKick":
-          return "Indirect Free Kick";
+          return t("team.indirectFreeKick");
         case "penaltyKick":
-          return "Penalty Kick";
+          return t("team.penaltyKick");
         case "throwIn":
-          return "Throw-in";
+          return t("team.throwIn");
         case "goalKick":
-          return "Goal Kick";
+          return t("team.goalKick");
         case "cornerKick":
-          return "Corner Kick";
+          return t("team.cornerKick");
       }
       break;
     case "stopPlay":
-      return action.args.resume ? "Resume Play" : "Stop Play";
+      return action.args.resume ? t("undo.resumePlay") : t("undo.stopPlay");
     case "substitute":
-      return "Substitute";
+      return t("undo.substitute");
     case "switchHalf":
-      return "Second Half";
+      return t("undo.secondHalf");
     case "timeout":
-      return action.args.side ? "Timeout" : "Referee Timeout";
+      return action.args.side ? t("undo.timeout") : t("undo.refereeTimeout");
     case "unpenalize":
-      return "Unpenalize";
+      return t("undo.unpenalize");
     case "waitForPenaltyShot":
     case "waitForSetPlay":
-      return "Set";
+      return t("undo.set");
   }
   return action.type;
 };
 
 const UndoPanel = ({ undoActions, legalUndoActions }) => {
+  const { t } = useI18n();
+
   return (
     <div className="flex flex-row-reverse gap-2 h-10">
       {legalUndoActions.map((legal, index) => (
         <ActionButton
           action={{ type: "undo", args: { states: index + 1 } }}
-          label={index < undoActions.length ? getActionName(undoActions[index]) : "Undo"}
+          label={
+            index < undoActions.length ? getActionName(undoActions[index], t) : t("undo.default")
+          }
           legal={legal}
           key={index}
         />

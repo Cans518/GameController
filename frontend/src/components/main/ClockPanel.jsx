@@ -1,57 +1,60 @@
 import ActionButton from "./ActionButton";
 import * as actions from "../../actions.js";
 import { formatMMSS } from "../../utils.js";
+import { useI18n } from "../../i18n.jsx";
 
-const getPhaseDescription = (game) => {
+const getPhaseDescription = (game, t) => {
   switch (game.phase) {
     case "firstHalf":
-      return game.state === "finished" ? "Half-Time Break" : "First Half";
+      return game.state === "finished" ? t("clock.phase.halfTimeBreak") : t("clock.phase.firstHalf");
     case "secondHalf":
-      return game.state === "initial" ? "Half-Time Break" : "Second Half";
+      return game.state === "initial" ? t("clock.phase.halfTimeBreak") : t("clock.phase.secondHalf");
     case "firstExtraHalf":
-      return game.state === "finished" ? "Extra Time" : "First Extra Half";
+      return game.state === "finished" ? t("clock.phase.extraTime") : t("clock.phase.firstExtraHalf");
     case "secondExtraHalf":
-      return game.state === "initial" ? "Extra Time" : "Second Extra Half";
+      return game.state === "initial" ? t("clock.phase.extraTime") : t("clock.phase.secondExtraHalf");
     case "penaltyShootout":
-      return "Penalty Shoot-out";
+      return t("clock.phase.penaltyShootout");
   }
   return "";
 };
 
-const getStateDescription = (game) => {
+const getStateDescription = (game, t) => {
   switch (game.state) {
     case "timeout":
-      return "Timeout";
+      return t("clock.state.timeout");
     case "initial":
-      return "Initial";
+      return t("clock.state.initial");
     case "finished":
-      return "Finished";
+      return t("clock.state.finished");
   }
   let prefix = {
     noSetPlay: "",
-    kickOff: "Kick-off",
-    directFreeKick: "Direct Free Kick",
-    indirectFreeKick: "Indirect Free Kick",
-    penaltyKick: "Penalty Kick",
-    throwIn: "Throw-in",
-    goalKick: "Goal Kick",
-    cornerKick: "Corner Kick",
+    kickOff: t("clock.setPlay.kickOff"),
+    directFreeKick: t("clock.setPlay.directFreeKick"),
+    indirectFreeKick: t("clock.setPlay.indirectFreeKick"),
+    penaltyKick: t("clock.setPlay.penaltyKick"),
+    throwIn: t("clock.setPlay.throwIn"),
+    goalKick: t("clock.setPlay.goalKick"),
+    cornerKick: t("clock.setPlay.cornerKick"),
   }[game.setPlay];
   let state = "";
   if (game.state === "ready") {
-    state = " Ready";
+    state = ` ${t("clock.state.ready")}`;
   } else if (game.state === "set") {
-    state = " Set";
+    state = ` ${t("clock.state.set")}`;
   } else if (prefix === "") {
-    state = "Playing";
+    state = t("clock.state.playing");
   }
   return prefix + state;
 };
 
 const ClockPanel = ({ game, legalGameActions }) => {
+  const { t } = useI18n();
+
   return (
     <div className="flex flex-col items-center">
-      <p className="h-6">{getPhaseDescription(game)}</p>
+      <p className="h-6">{getPhaseDescription(game, t)}</p>
       <div className="relative">
         <p
           className={`tabular-nums text-8xl font-medium ${
@@ -76,7 +79,7 @@ const ClockPanel = ({ game, legalGameActions }) => {
           />
         </div>
       </div>
-      <p className="h-6">{getStateDescription(game)}</p>
+      <p className="h-6">{getStateDescription(game, t)}</p>
       <p className={`tabular-nums text-2xl ${game.secondaryTimer.started ? "" : "invisible"}`}>
         {formatMMSS(game.secondaryTimer)}
       </p>

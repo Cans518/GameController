@@ -1,7 +1,10 @@
 import TeamSettings from "./TeamSettings";
 import TestSettings from "./TestSettings";
+import { translateSide, useI18n } from "../../i18n.jsx";
 
 const GameSettings = ({ teams, game, setGame }) => {
+  const { t } = useI18n();
+
   return (
     <div className="flex flex-col items-center gap-2">
       <div
@@ -16,7 +19,9 @@ const GameSettings = ({ teams, game, setGame }) => {
           return (
             <div className="flex flex-col items-center gap-2" key={side}>
               <div className="flex flex-row items-center gap-2">
-                <label htmlFor={`kick-off-${side}`}>Kick-off for {side} team</label>
+                <label htmlFor={`kick-off-${side}`}>
+                  {t("launcher.kickOffFor", { side: translateSide(t, side) })}
+                </label>
                 <input
                   type="radio"
                   checked={game.kickOffSide === side}
@@ -50,7 +55,7 @@ const GameSettings = ({ teams, game, setGame }) => {
         })}
       </div>
       <div className="flex flex-row items-center gap-2">
-        <label htmlFor="mirror">Mirror (home team starts on right side)</label>
+        <label htmlFor="mirror">{t("launcher.mirror")}</label>
         <input
           type="checkbox"
           checked={game.sideMapping === "homeDefendsRightGoal"}

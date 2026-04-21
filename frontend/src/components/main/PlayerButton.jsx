@@ -1,5 +1,6 @@
 import { CheckIcon, ExclamationTriangleIcon, XMarkIcon } from "@heroicons/react/24/outline";
 import { formatMMSS } from "../../utils.js";
+import { translateColor, translatePenaltyCall, useI18n } from "../../i18n.jsx";
 
 const bgClasses = {
   red: "bg-red-100",
@@ -12,21 +13,6 @@ const bgClasses = {
   purple: "bg-purple-100",
   brown: "bg-amber-100",
   gray: "bg-gray-200",
-};
-
-const penaltyDescriptions = {
-  noPenalty: "No Penalty",
-  illegalPositioning: "Illegal Positioning",
-  motionInSet: "Motion in Set",
-  localGameStuck: "Local Game Stuck",
-  incapableRobot: "Incapable Robot",
-  pickedUp: "Picked Up",
-  ballHolding: "Ball Holding",
-  leavingTheField: "Leaving the Field",
-  playingWithArmsHands: "Arms / Hands",
-  pushing: "Pushing",
-  sentOff: "Sent Off",
-  substitute: "Substitute",
 };
 
 const ConnectionStatusIndicatorIcon = ({ connectionStatus }) => {
@@ -42,6 +28,7 @@ const ConnectionStatusIndicatorIcon = ({ connectionStatus }) => {
 };
 
 const PlayerButton = ({ color, legal, sign, onClick, player }) => {
+  const { t } = useI18n();
   const shouldFlash =
     player &&
     player.penalty != "noPenalty" &&
@@ -61,7 +48,7 @@ const PlayerButton = ({ color, legal, sign, onClick, player }) => {
     >
       <div className={`flex ${sign > 0 ? "flex-row" : "flex-row-reverse"} items-center gap-4 px-4`}>
         <div className="grow flex flex-col">
-          <p>{color.charAt(0).toUpperCase() + color.slice(1)}</p>
+          <p>{translateColor(t, color)}</p>
           {player ? (
             <p
               className={
@@ -74,7 +61,7 @@ const PlayerButton = ({ color, legal, sign, onClick, player }) => {
             >
               {player.penaltyTimer.started
                 ? formatMMSS(player.penaltyTimer)
-                : penaltyDescriptions[player.penalty]}
+                : translatePenaltyCall(t, player.penalty)}
             </p>
           ) : (
             <></>

@@ -3,6 +3,7 @@ import ActionButton from "./ActionButton";
 import PlayerButton from "./PlayerButton";
 import * as actions from "../../actions.js";
 import { applyAction } from "../../api.js";
+import { useI18n } from "../../i18n.jsx";
 
 const textClasses = {
   red: "text-red-600",
@@ -34,9 +35,11 @@ const TeamHeader = ({ color, isKicking, name }) => {
 };
 
 const TeamStats = ({ game, params, side, sign, team }) => {
+  const { t } = useI18n();
+
   return (
     <dl className="flex-1">
-      <dt className="sr-only">Score</dt>
+      <dt className="sr-only">{t("team.score")}</dt>
       <dd
         className={`font-bold text-4xl ${sign > 0 ? "text-right" : "text-left"} tabular-nums ${
           team.illegalCommunication ? "text-fuchsia-400" : ""
@@ -47,12 +50,14 @@ const TeamStats = ({ game, params, side, sign, team }) => {
 
       {game.phase === "penaltyShootout" ? (
         <>
-          <dt>Shot{game.kickingSide === side ? "" : "s"}:</dt>
+          <dt>{t(game.kickingSide === side ? "team.shot" : "team.shots")}:</dt>
           <dd className="tabular-nums text-right">{team.penaltyShot}</dd>
         </>
       ) : (
         <>
-          <dt className={team.illegalCommunication ? "text-fuchsia-400" : ""}>Messages:</dt>
+          <dt className={team.illegalCommunication ? "text-fuchsia-400" : ""}>
+            {t("team.messages")}:
+          </dt>
           <dd
             className={`tabular-nums text-right ${
               team.illegalCommunication ? "text-fuchsia-400" : ""
@@ -63,7 +68,7 @@ const TeamStats = ({ game, params, side, sign, team }) => {
         </>
       )}
 
-      <dt>Penalties:</dt>
+      <dt>{t("team.penalties")}:</dt>
       <dd className="tabular-nums text-right">{team.penaltyCounter}</dd>
     </dl>
   );
@@ -92,6 +97,7 @@ const TeamPanel = ({
   sign,
   teamNames,
 }) => {
+  const { t } = useI18n();
   // This indicates whether we are currently in the process of substitution or player selection.
   const [substitute, setSubstitute] = useState(false);
   // This doubles as carrying the number of the player which is substituted (out) for normal
@@ -198,14 +204,14 @@ const TeamPanel = ({
               setSubstitutedPlayer(null);
             }}
             active={substitute}
-            label={game.phase === "penaltyShootout" ? "Select" : "Substitute"}
+            label={game.phase === "penaltyShootout" ? t("team.select") : t("team.substitute")}
             legal={true}
           />
         </div>
         <div className={`col-start-${2 - sign}`}>
           <ActionButton
             action={{ type: "timeout", args: { side: side } }}
-            label="Timeout"
+            label={t("team.timeout")}
             legal={legalTeamActions[actions.TIMEOUT]}
           />
         </div>
@@ -215,7 +221,7 @@ const TeamPanel = ({
             legalTeamActions={legalTeamActions}
             side={side}
             setPlay="directFreeKick"
-            label="Direct Free Kick"
+            label={t("team.directFreeKick")}
             action={actions.DIRECT_FREE_KICK}
           />
         </div>
@@ -225,14 +231,14 @@ const TeamPanel = ({
             legalTeamActions={legalTeamActions}
             side={side}
             setPlay="throwIn"
-            label="Throw-in"
+            label={t("team.throwIn")}
             action={actions.THROW_IN}
           />
         </div>
         <div className="col-start-2 row-span-2">
           <ActionButton
             action={{ type: "goal", args: { side: side } }}
-            label="Goal"
+            label={t("team.goal")}
             legal={legalTeamActions[actions.GOAL]}
           />
         </div>
@@ -242,7 +248,7 @@ const TeamPanel = ({
             legalTeamActions={legalTeamActions}
             side={side}
             setPlay="indirectFreeKick"
-            label="Indirect Free Kick"
+            label={t("team.indirectFreeKick")}
             action={actions.INDIRECT_FREE_KICK}
           />
         </div>
@@ -252,7 +258,7 @@ const TeamPanel = ({
             legalTeamActions={legalTeamActions}
             side={side}
             setPlay="goalKick"
-            label="Goal Kick"
+            label={t("team.goalKick")}
             action={actions.GOAL_KICK}
           />
         </div>
@@ -265,7 +271,7 @@ const TeamPanel = ({
             legalTeamActions={legalTeamActions}
             side={side}
             setPlay="penaltyKick"
-            label="Penalty Kick"
+            label={t("team.penaltyKick")}
             action={actions.PENALTY_KICK}
           />
         </div>
@@ -275,7 +281,7 @@ const TeamPanel = ({
             legalTeamActions={legalTeamActions}
             side={side}
             setPlay="cornerKick"
-            label="Corner Kick"
+            label={t("team.cornerKick")}
             action={actions.CORNER_KICK}
           />
         </div>

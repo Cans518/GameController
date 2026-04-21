@@ -1,4 +1,8 @@
+import { translateColor, useI18n } from "../../i18n.jsx";
+
 const TeamColorSelector = ({ colors, color, setColor, isColorLegal }) => {
+  const { t } = useI18n();
+
   return (
     <select
       className={`border-2 ${isColorLegal ? "" : "border-red-600"}`}
@@ -7,7 +11,7 @@ const TeamColorSelector = ({ colors, color, setColor, isColorLegal }) => {
     >
       {colors.map((color) => (
         <option key={color} value={color}>
-          {color}
+          {translateColor(t, color)}
         </option>
       ))}
     </select>

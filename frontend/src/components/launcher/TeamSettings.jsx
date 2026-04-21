@@ -1,5 +1,6 @@
 import TeamColorSelector from "./TeamColorSelector";
 import TeamSelector from "./TeamSelector";
+import { useI18n } from "../../i18n.jsx";
 
 const TeamSettings = ({
   teams,
@@ -9,6 +10,7 @@ const TeamSettings = ({
   isFieldPlayerColorLegal,
   isGoalkeeperColorLegal,
 }) => {
+  const { t } = useI18n();
   const setNumber = (number) => {
     const teamOptions = teams.find((t) => t.number === number);
     setTeam({
@@ -29,7 +31,7 @@ const TeamSettings = ({
       />
       <div className="flex flex-row gap-2">
         <div className="flex flex-col gap-1">
-          <label>Field Player Color</label>
+          <label>{t("launcher.fieldPlayerColor")}</label>
           <TeamColorSelector
             colors={teamOptions.fieldPlayerColors}
             color={team.fieldPlayerColor}
@@ -38,7 +40,7 @@ const TeamSettings = ({
           />
         </div>
         <div className="flex flex-col gap-1">
-          <label>Goalkeeper Color</label>
+          <label>{t("launcher.goalkeeperColor")}</label>
           <TeamColorSelector
             colors={teamOptions.goalkeeperColors}
             color={team.goalkeeperColor}

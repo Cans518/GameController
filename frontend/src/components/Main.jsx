@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import CenterPanel from "./main/CenterPanel";
 import TeamPanel from "./main/TeamPanel";
 import UndoPanel from "./main/UndoPanel";
+import LanguageSwitcher from "./LanguageSwitcher";
 import {
   getActions,
   extractGameActions,
@@ -12,8 +13,10 @@ import {
   NUM_OF_ACTIONS,
 } from "../actions.js";
 import { getLaunchData, declareActions, listenForState, syncWithBackend } from "../api.js";
+import { useI18n } from "../i18n.jsx";
 
 const Main = () => {
+  const { language } = useI18n();
   const [connectionStatus, setConnectionStatus] = useState(null);
   const [game, setGame] = useState(null);
   const [legalActions, setLegalActions] = useState(null);
@@ -76,8 +79,11 @@ const Main = () => {
     const mirror = game.sides === "homeDefendsRightGoal";
     return (
       <div className="flex flex-col w-screen h-screen p-2 gap-4">
+        <div className="flex justify-end">
+          <LanguageSwitcher />
+        </div>
         <div
-          className={`grow h-[calc(100%-3.5rem)] flex ${
+          className={`grow h-[calc(100%-5.5rem)] flex ${
             mirror ? "flex-row-reverse" : "flex-row"
           } gap-4`}
         >
@@ -92,6 +98,7 @@ const Main = () => {
             side="home"
             sign={mirror ? -1 : 1}
             teamNames={teamNames}
+            language={language}
           />
           <CenterPanel
             game={game}
@@ -100,6 +107,7 @@ const Main = () => {
             params={params}
             selectedPenaltyCall={selectedPenaltyCall}
             setSelectedPenaltyCall={setSelectedPenaltyCall}
+            language={language}
           />
           <TeamPanel
             connectionStatus={connectionStatus}
@@ -112,6 +120,7 @@ const Main = () => {
             side="away"
             sign={mirror ? 1 : -1}
             teamNames={teamNames}
+            language={language}
           />
         </div>
         <UndoPanel undoActions={undoActions} legalUndoActions={extractUndoActions(legalActions)} />
